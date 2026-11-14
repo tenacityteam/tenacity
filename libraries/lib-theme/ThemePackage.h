@@ -93,6 +93,10 @@ class THEME_API ThemePackage final
          * 
          * @return Returns a simdjson::dom::element object containing the
          * parsed data.
+         *
+         * @exception ArchiveError Thrown with @ref
+         * ArchiveError::Type::OperationalError if the file doesn't exist in
+         * the archive.
          * 
          **/
         dom::element GetParsedJsonData(const std::string& jsonFile);

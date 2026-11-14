@@ -138,21 +138,18 @@ void ThemePackage::OpenPackage(const std::string& path)
         }
     }
 
-    error = 0;
-
-    // Read info.json from the archive all into memory.
-    dom::element info = GetParsedJsonData("info.json");
-
-    // Check the minimum required app version
     try
     {
+        // Read info.json from the archive all into memory.
+        dom::element info = GetParsedJsonData("info.json");
+
+        // Check the minimum required app version
         dom::array versionArray = info["minAppVersion"];
         uint64_t requiredMajorVersion = versionArray.at(0);
         uint64_t requiredReleaseVersion = versionArray.at(1);
 
-        // Check the major version number
-        //
-        // Note: there shouldn't be any changes significant enough across
+        // Note: we only check the first two components of the version number
+        // because there shouldn't be any changes significant enough across
         // different revisions (e.g., 1.4.1 vs 1.4.2, etc).
         if (requiredMajorVersion > TENACITY_VERSION || requiredReleaseVersion > TENACITY_RELEASE)
         {
@@ -164,39 +161,33 @@ void ThemePackage::OpenPackage(const std::string& path)
                 requiredReleaseVersion
             );
         }
-    } catch (const simdjson_error& err)
-    {
-        ClosePackage();
-        throw ArchiveError(ArchiveError::Type::Invalid);
-    }
 
-    // Check if the theme package contains a "subthemes" element. If it does, it
-    // contains multiple subthemes.
-    try
-    {
-        dom::array subthemes = info["subthemes"];
-        for (std::string_view subtheme : subthemes)
+        // Next, check if there are multiple subthemes
+        auto subthemes = info["subthemes"];
+        if (subthemes.error() != NO_SUCH_FIELD)
         {
-            mSubthemes.push_back(subtheme);
+            for (std::string_view subtheme : subthemes)
+            {
+                mSubthemes.push_back(subtheme);
+            }
+
+            mIsMultiThemePackage = true;
+        } else
+        {
+            mIsMultiThemePackage = false;
         }
 
-        mIsMultiThemePackage = true;
-    } catch (const simdjson_error&)
-    {
-        mIsMultiThemePackage = false;
-    }
-
-    // Get the theme name
-    if (!mIsMultiThemePackage)
-    {
-        try
+        // Get the theme's name (for single-theme packages only)
+        if (!mIsMultiThemePackage)
         {
             mName = info["name"];
-        } catch (const simdjson_error&)
-        {
-            ClosePackage();
-            throw ArchiveError(ArchiveError::Type::Invalid);
         }
+    } catch (const simdjson_error& err)
+    {
+        // We should only reach here if we encounter an unexpected type. In
+        // that case, the theme package is invalid.
+        ClosePackage();
+        throw ArchiveError(ArchiveError::Type::Invalid);
     }
 
     // Finally, preload all color values.
@@ -209,32 +200,27 @@ void ThemePackage::OpenPackage(const std::string& path)
         dom::object colors = GetParsedJsonData("colors.json");
         if (mRecognizedColors.size() > 0)
         {
-            std::string_view currentFoundColor;
             for (const auto& recognizedColor : mRecognizedColors)
             {
-                try
-                {
-                    mColors[recognizedColor] = colors[recognizedColor];
-                } catch (const simdjson_error&)
-                {
-                    // Ignore it
-                    continue;
-                }
+                mColors[recognizedColor] = colors[recognizedColor];
             }
         } else
         {
-            for (auto color = colors.begin(); color < colors.end(); color++)
+            for (const auto& color : colors)
             {
-                mColors[color.key()] = color.value();
+                mColors[color.key] = color.value;
             }
         }
-    } catch(const simdjson_error&)
+    } catch (const simdjson_error&)
     {
-        // There should be a colors.json at the root of the archive in a
-        // single-theme package. Throw an exception if that's the case.
+        ClosePackage();
+        throw ArchiveError(ArchiveError::Type::Invalid);
+    } catch (const ArchiveError& err)
+    {
+        // If we reach here, it means colors.json wasn't found. This is only an
+        // issue if the package is a single-theme package
         if (!mIsMultiThemePackage)
         {
-            ClosePackage();
             throw ArchiveError(ArchiveError::Type::Invalid);
         }
     }
