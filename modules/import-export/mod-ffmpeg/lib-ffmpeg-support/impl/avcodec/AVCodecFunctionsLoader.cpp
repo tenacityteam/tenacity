@@ -31,26 +31,19 @@ bool LoadAVCodecFunctions(
    RESOLVE(avcodec_alloc_context3);
    RESOLVE(av_codec_is_encoder);
    RESOLVE(avcodec_fill_audio_frame);
+   RESOLVE(av_packet_alloc);
+   RESOLVE(av_packet_free);
+   RESOLVE(avcodec_free_context);
+   RESOLVE(avcodec_parameters_to_context);
+   RESOLVE(avcodec_parameters_from_context);
+   RESOLVE(avcodec_send_packet);
+   RESOLVE(avcodec_receive_frame);
+   RESOLVE(avcodec_send_frame);
+   RESOLVE(avcodec_receive_packet);
+   RESOLVE(av_codec_iterate);
 
-   GET_SYMBOL(av_packet_alloc);
-   GET_SYMBOL(av_packet_free);
-   GET_SYMBOL(avcodec_free_context);
-   GET_SYMBOL(avcodec_parameters_to_context);
-   GET_SYMBOL(avcodec_parameters_from_context);
-   // Missing in FFmpeg 59
-   GET_SYMBOL(avcodec_decode_audio4);
-   GET_SYMBOL(avcodec_encode_audio2);
-   GET_SYMBOL(avcodec_register_all);
-   GET_SYMBOL(av_codec_next);
-   GET_SYMBOL(av_codec_iterate);
+   // Introduced in avcodec 62 (FFmpeg 8)
    GET_SYMBOL(avcodec_get_supported_config);
-   // Missing in FFmpeg 60
-   GET_SYMBOL(avcodec_close);
-   // New decoding API
-   GET_SYMBOL(avcodec_send_packet);
-   GET_SYMBOL(avcodec_receive_frame);
-   GET_SYMBOL(avcodec_send_frame);
-   GET_SYMBOL(avcodec_receive_packet);
 
    return GetAVVersion(lib, "avcodec_version", functions.AVCodecVersion);
 }

@@ -29,7 +29,6 @@ struct FFMPEG_SUPPORT_API AVCodecFunctions
    const char*        (*avcodec_get_name) (AVCodecIDFwd id) = nullptr;
    int                (*avcodec_open2) (AVCodecContext *avctx, const AVCodec *codec, AVDictionary **options) = nullptr;
    int                (*avcodec_is_open) (AVCodecContext *avctx) = nullptr;
-   int                (*avcodec_close) (AVCodecContext *avctx) = nullptr;
    AVCodecContext*    (*avcodec_alloc_context3) (const AVCodec* codec) = nullptr;
    int                (*av_codec_is_encoder) (const AVCodec *codec) = nullptr;
    int                (*avcodec_fill_audio_frame) (AVFrame *frame, int nb_channels, AVSampleFormatFwd sample_fmt, const uint8_t *buf, int buf_size, int align) = nullptr;
@@ -40,10 +39,6 @@ struct FFMPEG_SUPPORT_API AVCodecFunctions
    void               (*avcodec_free_context) (AVCodecContext** avctx) = nullptr;
    int                (*avcodec_parameters_to_context)(AVCodecContext* codec, const AVCodecParameters* par) = nullptr;
    int                (*avcodec_parameters_from_context)(AVCodecParameters *par, const AVCodecContext *codec)= nullptr;
-   int                (*avcodec_decode_audio4) (AVCodecContext *avctx, AVFrame *frame, int *got_output, const AVPacket *avpkt) = nullptr;
-   int                (*avcodec_encode_audio2) (AVCodecContext *avctx, AVPacket *pkt, const AVFrame *frame, int *got_output) = nullptr;
-   void               (*avcodec_register_all)(void) = nullptr;
-   AVCodec*           (*av_codec_next)(const AVCodec* c) = nullptr;
    const AVCodec*     (*av_codec_iterate)(void** opaque) = nullptr;
    int                (*avcodec_get_supported_config)(const AVCodecContext* avctx, const AVCodec* codec,
       AVCodecConfigFwd config, unsigned flags, const void** out_configs, int* out_num_configs) = nullptr;

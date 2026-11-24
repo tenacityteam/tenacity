@@ -213,9 +213,6 @@ struct FFmpegFunctions::Private final
       wxLogInfo("FFmpeg libraries loaded successfully from: %s",
          FileNames::PathFromAddr(AVFormatLibrary->GetSymbol("avformat_version")));
 
-      if (functions.avcodec_register_all)
-         functions.avcodec_register_all();
-
       if (functions.av_register_all)
          functions.av_register_all();
 
@@ -482,26 +479,13 @@ void FFmpegFunctions::FillCodecsList()
    mCodecs.clear();
    mCodecPointers.clear();
 
-   if (av_codec_iterate != nullptr)
-   {
-      const AVCodec* currentCodec = nullptr;
-      void* i = 0;
+   const AVCodec* currentCodec = nullptr;
+   void* i = 0;
 
-      while ((currentCodec = av_codec_iterate(&i)))
-      {
-         mCodecs.emplace_back(
-            mPrivate->CodecFactories.CreateAVCodecWrapper(*this, currentCodec));
-      }
-   }
-   else if (av_codec_next != nullptr)
+   while ((currentCodec = av_codec_iterate(&i)))
    {
-      AVCodec* currentCodec = nullptr;
-
-      while ((currentCodec = av_codec_next(currentCodec)) != nullptr)
-      {
-         mCodecs.emplace_back(
-            mPrivate->CodecFactories.CreateAVCodecWrapper(*this, currentCodec));
-      }
+      mCodecs.emplace_back(
+         mPrivate->CodecFactories.CreateAVCodecWrapper(*this, currentCodec));
    }
 
    mCodecPointers.reserve(mCodecs.size());
