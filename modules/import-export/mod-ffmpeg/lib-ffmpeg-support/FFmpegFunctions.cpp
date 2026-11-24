@@ -213,9 +213,6 @@ struct FFmpegFunctions::Private final
       wxLogInfo("FFmpeg libraries loaded successfully from: %s",
          FileNames::PathFromAddr(AVFormatLibrary->GetSymbol("avformat_version")));
 
-      if (functions.av_register_all)
-         functions.av_register_all();
-
       FFmpegLogCallbackSetter =
          UtilFactories.CreateLogCallbackSetter(functions);
 
@@ -499,27 +496,14 @@ void FFmpegFunctions::FillOuptutFormatsList()
    mOutputFormats.clear();
    mOutputFormatPointers.clear();
 
-   if (av_muxer_iterate != nullptr)
-   {
-      const AVOutputFormat* currentFormat = nullptr;
-      void* i = 0;
+   const AVOutputFormat* currentFormat = nullptr;
+   void* i = 0;
 
-      while ((currentFormat = av_muxer_iterate(&i)))
-      {
-         mOutputFormats.emplace_back(
-            mPrivate->FormatFactories.CreateAVOutputFormatWrapper(
-               currentFormat));
-      }
-   }
-   else if (av_oformat_next != nullptr)
+   while ((currentFormat = av_muxer_iterate(&i)))
    {
-      AVOutputFormat* currentFormat = nullptr;
-
-      while ((currentFormat = av_oformat_next(currentFormat)) != nullptr)
-      {
-         mOutputFormats.emplace_back(
-            mPrivate->FormatFactories.CreateAVOutputFormatWrapper(currentFormat));
-      }
+      mOutputFormats.emplace_back(
+         mPrivate->FormatFactories.CreateAVOutputFormatWrapper(
+            currentFormat));
    }
 
    mOutputFormatPointers.reserve(mOutputFormats.size());

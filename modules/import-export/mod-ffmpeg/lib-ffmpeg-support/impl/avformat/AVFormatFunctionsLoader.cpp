@@ -34,11 +34,8 @@ bool LoadAVFormatFunctions(
    RESOLVE(avio_alloc_context);
    RESOLVE(av_guess_format);
    RESOLVE(avformat_free_context);
-   
-   GET_SYMBOL(av_oformat_next);
-   GET_SYMBOL(av_register_all);
-   GET_SYMBOL(avio_context_free);
-   GET_SYMBOL(av_muxer_iterate);
+   RESOLVE(avio_context_free);
+   RESOLVE(av_muxer_iterate);
 
    return GetAVVersion(lib, "avformat_version", functions.AVFormatVersion);
 }

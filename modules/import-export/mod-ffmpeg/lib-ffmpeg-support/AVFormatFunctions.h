@@ -24,7 +24,6 @@ struct FFMPEG_SUPPORT_API AVFormatFunctions
    void               (*avformat_close_input) (AVFormatContext **s) = nullptr;
    int                (*avformat_write_header) (AVFormatContext *s, AVDictionary **options) = nullptr;
    int                (*av_interleaved_write_frame) (AVFormatContext *s, AVPacket *pkt) = nullptr;
-   AVOutputFormat*    (*av_oformat_next) (const AVOutputFormat *f) = nullptr;
    AVStream*          (*avformat_new_stream) (AVFormatContext *s, const AVCodec *c) = nullptr;
    AVFormatContext*   (*avformat_alloc_context) (void) = nullptr;
    int                (*av_write_trailer) (AVFormatContext *s) = nullptr;
@@ -36,7 +35,6 @@ struct FFMPEG_SUPPORT_API AVFormatFunctions
    void               (*avformat_free_context) (AVFormatContext *s) = nullptr;
 
    // The following functions are not present in all library versions:
-   void               (*av_register_all) (void) = nullptr;
    void               (*avio_context_free)(AVIOContext** s) = nullptr;
    const AVOutputFormat* (*av_muxer_iterate)(void** opaque);   
 };

@@ -38,10 +38,7 @@ AVIOContextWrapper::~AVIOContextWrapper()
    if (mAVIOContext == nullptr)
       return;
 
-   if (mFFmpeg.avio_context_free != nullptr)
-      mFFmpeg.avio_context_free(&mAVIOContext);
-   else
-      mFFmpeg.av_free(mAVIOContext);
+   mFFmpeg.avio_context_free(&mAVIOContext);
 }
 
 AVIOContextWrapper::OpenResult
