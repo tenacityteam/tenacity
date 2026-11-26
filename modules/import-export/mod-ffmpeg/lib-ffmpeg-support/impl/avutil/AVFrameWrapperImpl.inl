@@ -128,11 +128,7 @@ public:
    int64_t GetPacketPresentationTimestamp() const noexcept override
    {
       if (mAVFrame != nullptr)
-#if LIBAVUTIL_VERSION_MAJOR <= 56
-         return mAVFrame->pkt_pts;
-#else
          return mAVFrame->pts;
-#endif
 
       return {};
    }
