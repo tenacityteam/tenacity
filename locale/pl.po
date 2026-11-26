@@ -24,7 +24,7 @@ msgstr ""
 "Project-Id-Version: tenacity 1.3\n"
 "Report-Msgid-Bugs-To: ~tenacity/tenacity-discuss@lists.sr.ht\n"
 "POT-Creation-Date: 2023-11-05 09:26-0800\n"
-"PO-Revision-Date: 2026-03-31 10:09+0000\n"
+"PO-Revision-Date: 2026-11-26 21:51+0000\n"
 "Last-Translator: Grzegorz Pruchniakowski <grzegorz.pruchniakowski@gmail.com>"
 "\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/tenacity/tenacity/"
@@ -36,7 +36,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
-"X-Generator: Weblate 5.17-dev\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: libraries/lib-audio-devices/AudioIOBase.cpp
 msgid "Stream is active ... unable to gather information.\n"
@@ -18747,3 +18747,256 @@ msgid ""
 msgstr ""
 "To jest wersja pre-release Tenacity. Mogą wystąpić (nieznane) błędy i, w "
 "najgorszym przypadku, możliwa utrata danych. Postępuj ostrożnie."
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Analog Model"
+msgstr "Model analogowy"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "peak amplitude"
+msgstr "Amplituda szczytowa"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Dynamic Compressor"
+msgstr "Stary kompresor"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Dynamic Reduction"
+msgstr "Redukcja dynamiczna"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Peak Reduction"
+msgstr "Redukcja szczytów"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Analog Limiter"
+msgstr "Limiter analogowy"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Reduces the dynamic of one or more tracks"
+msgstr "Redukuje dynamikę jednej lub więcej ścieżek"
+
+#: libraries/lib-ladspa/LadspaEffectsModule.cpp libraries/lib-lv2/LoadLV2.cpp
+#: libraries/lib-nyquist-effects/LoadNyquist.cpp
+#: libraries/lib-vst/VSTEffectsModule.cpp
+#: libraries/lib-vst3/VST3EffectsModule.cpp src/commands/LoadCommands.cpp
+msgid "The Tenacity Team"
+msgstr "Zespół Audacity"
+
+#: libraries/lib-lv2/LoadLV2.cpp
+msgid "Provides LV2 Effects support for Tenacity"
+msgstr "Zapewnia efekty Vamp w Tenacity"
+
+#: libraries/lib-nyquist-effects/LoadNyquist.cpp
+msgid "Provides Nyquist Effects support for Tenacity"
+msgstr "Zapewnia efekty Nyquista w Tenacity"
+
+#. i18n-hint A "copyright" symbol substitutes for the '%s'.
+#: src/AboutDialog.cpp
+#, c-format
+msgid "Copyright %s 1999-2026 Audacity Team"
+msgstr "Prawa autorskie %s 1999-2025 Zespół Audacity"
+
+#. i18n-hint A "copyright" symbol substitutes for the first '%s' while
+#. the program name substitutes for the second '%s'.
+#: src/AboutDialog.cpp
+#, c-format
+msgid "Copyright %s 2021-2026 %s Team."
+msgstr "Prawa autorskie %s 2021-2025 Zespół %s."
+
+#: src/commands/LoadCommands.cpp
+msgid "Provides builtin commands to Tenacity"
+msgstr "Zapewnia polecenia wbudowane w Audacity"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Envelope dependent gain"
+msgstr "Wzmocnienie zależne od obwiedni"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Compressor step response"
+msgstr "Odpowiedź skokowa kompresora"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Compressor step response plot"
+msgstr "Wykres odpowiedzi skokowej kompresora"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Envelope Algorithm:"
+msgstr "Algorytm obwiedni:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Compress based on:"
+msgstr "Kompresja oparta na:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Compress stereo channels independently"
+msgstr "Kompresuj kanały stereo niezależnie"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Ratio:"
+msgstr "Współczynnik komp&resji:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid ":1"
+msgstr ":1"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Knee Width:"
+msgstr "Szerokość kolana:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Knee Width"
+msgstr "Szerokość kolana:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Output Gain:"
+msgstr "Wzmocnienie wyjściowe:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Output Gain"
+msgstr "Wzmocnienie wyjściowe"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Attack:"
+msgstr "Narastanie:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Attack"
+msgstr "Narastanie"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Release:"
+msgstr "Zanikanie:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Release"
+msgstr "Zanikanie"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Hold Time:"
+msgstr "Czas przytrzymania:"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Hold Time"
+msgstr "Czas przytrzymania"
+
+#: src/effects/DynamicCompressor.cpp
+#, c-format
+msgid "Compressor gain reduction: %.1f dB"
+msgstr "Redukcja wzmocnienia kompresora: %.1f dB"
+
+#: src/effects/TruncSilence.cpp
+msgid "Truncate Location"
+msgstr "&Obetnij do:"
+
+#: src/effects/TruncSilence.cpp
+msgid "Remove silence from &middle"
+msgstr "Usunięto %s z %s"
+
+#: src/effects/TruncSilence.cpp
+msgid "Remove silence from &end"
+msgstr "Usunięto %s z %s"
+
+#: src/menus/ClipMenus.cpp
+msgid "Select Previous Clip Boundary to Cursor"
+msgstr "Poprzednia granica przycięcia do k&ursora"
+
+#: src/menus/ClipMenus.cpp
+msgid "Select Cursor to Next Clip Boundary"
+msgstr "Kursor do następnej granicy przycięcia"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Load Theme Package"
+msgstr "Załaduj pamięć podręczną motywu"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Load Theme"
+msgstr "Załaduj pamięć podręczną motywu"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Success!"
+msgstr "Powodzenie"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Invalid theme"
+msgstr "Nieprawidłowe granice"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Lookahead Time"
+msgstr "Czas spojrzenia w przód:"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Memory error"
+msgstr "Brak błędu"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Incompatible theme"
+msgstr "Niekompatybilny format i kodek"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Theme package invalid"
+msgstr "Wprowadzona wartość jest nieprawidłowa"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Invalid archive"
+msgstr "Nieprawidłowa częstotliwość próbkowania"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Operational error"
+msgstr "Błąd weryfikacji"
+
+#: src/effects/DynamicCompressor.cpp
+msgid "Lookahead Time:"
+msgstr "Czas spojrzenia w przód:"
+
+#: libraries/lib-builtin-effects/DynamicCompressorBase.cpp
+msgid "Exponential-Fit"
+msgstr "Dopasowanie wykładnicze"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Error while working on archive"
+msgstr "Błąd podczas pracy nad archiwum"
+
+#: libraries/lib-label-track/LabelTrack.cpp
+msgid "Podcast Chapters"
+msgstr "Rozdziały podcastu"
+
+#: libraries/lib-wave-track-settings/SpectrogramSettings.cpp
+msgid "Wavelet (1/6 Octave Hann)"
+msgstr "Mała fala (1/6 oktawy Hann)"
+
+#: src/effects/TruncSilence.cpp
+msgid "Remove silence from &beginning"
+msgstr "Usunięto %s z %s"
+
+#: src/effects/TruncSilence.cpp
+msgid ""
+"At least one location option must be selected.\n"
+"\n"
+"Please select at least one of:\n"
+"• Remove silence from beginning\n"
+"• Remove silence from middle\n"
+"• Remove silence from end"
+msgstr ""
+"Musi być wybrana co najmniej jedna opcja miejsca.\n"
+"\n"
+"Wybierz przynajmniej jedno z:\n"
+"* Usuń ciszę z początku\n"
+"* Usuń ciszę ze środka\n"
+"* Usuń ciszę z końca"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Experimental - Theme Packages"
+msgstr "Eksperymentalne - Pakiety motywów"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Package OK!"
+msgstr "Pakiet OK!"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Theme package incompatible with this version of Tenacity"
+msgstr "Pakiet motywu jest niekompatybilny z tą wersją Tenacity"
+
+#: src/prefs/ThemePrefs.cpp
+msgid "Cannot allocate memory"
+msgstr "Nie można przydzielić pamięci"
