@@ -580,6 +580,11 @@ find_package(Soxr REQUIRED)
 find_package(SQLite3 REQUIRED)
 find_package(PortAudio REQUIRED)
 
+# Use the SQLite3::SQLite3 target for better CMake 4.3+ compatibility.
+if (NOT TARGET SQLite3::SQLite3)
+    add_library(SQLite3::SQLite3 ALIAS SQLite::SQLite3)
+endif()
+
 set(USE_LIBMP3LAME ON)
 
 # Add pffft

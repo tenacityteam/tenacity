@@ -27,7 +27,7 @@ set( SOURCES
 )
 set( LIBRARIES
    PUBLIC
-      ${SQLite3_LIBRARIES}
+      SQLite3::SQLite3
       lib-exceptions-interface
       lib-strings-interface
       lib-string-utils-interface
