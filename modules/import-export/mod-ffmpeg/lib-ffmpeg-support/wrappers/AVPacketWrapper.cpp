@@ -31,14 +31,6 @@ AVPacketWrapper::~AVPacketWrapper()
 {
    if (mAVPacket != nullptr)
    {
-      if (!mUseAVFree)
-      {
-         mFFmpeg.av_packet_free(&mAVPacket);
-      }
-      else
-      {
-         mFFmpeg.av_packet_unref(mAVPacket);
-         mFFmpeg.av_free(mAVPacket);
-      }
+      mFFmpeg.av_packet_free(&mAVPacket);
    }
 }

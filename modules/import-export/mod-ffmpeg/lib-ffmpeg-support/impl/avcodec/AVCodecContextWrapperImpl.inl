@@ -433,11 +433,9 @@ public:
       case AV_SAMPLE_FMT_DBL:
       case AV_SAMPLE_FMT_DBLP:
          return Convert<int16_t, double>(rawData.data(), rawData.size());
-#if LIBAVFORMAT_VERSION_MAJOR >= 58
       case AV_SAMPLE_FMT_S64:
       case AV_SAMPLE_FMT_S64P:
          return Convert<int16_t, int64_t>(rawData.data(), rawData.size());
-#endif
       default:
          return {};
       }
@@ -467,11 +465,9 @@ public:
       case AV_SAMPLE_FMT_DBL:
       case AV_SAMPLE_FMT_DBLP:
          return Convert<float, double>(rawData.data(), rawData.size());
-#if LIBAVFORMAT_VERSION_MAJOR >= 58
       case AV_SAMPLE_FMT_S64:
       case AV_SAMPLE_FMT_S64P:
          return Convert<float, int64_t>(rawData.data(), rawData.size());
-#endif
       default:
          return {};
       }

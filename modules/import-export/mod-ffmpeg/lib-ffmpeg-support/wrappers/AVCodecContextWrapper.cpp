@@ -48,8 +48,6 @@ AVCodecContextWrapper::~AVCodecContextWrapper()
 {
    if (mIsOwned && mAVCodecContext != nullptr)
    {
-      // avcodec_free_context, complementary to avcodec_alloc_context3, is
-      // not necessarily loaded
       mFFmpeg.avcodec_free_context(&mAVCodecContext);
    }
 }

@@ -175,11 +175,7 @@ public:
    bool IsAudio() const noexcept override
    {
       if (mAVStream != nullptr)
-#if LIBAVFORMAT_VERSION_MAJOR <= 58
-         return mAVStream->codec->codec_type == AVMEDIA_TYPE_AUDIO;
-#else
          return mAVStream->codecpar->codec_type == AVMEDIA_TYPE_AUDIO;
-#endif
 
       return {};
    }
@@ -187,11 +183,7 @@ public:
    AVCodecIDFwd GetAVCodecID() const noexcept override
    {
       if (mAVStream != nullptr)
-#if LIBAVFORMAT_VERSION_MAJOR <= 58
-         return mAVStream->codec->codec_id;
-#else
          return mAVStream->codecpar->codec_id;
-#endif
 
       return AV_CODEC_ID_NONE;
    }
@@ -201,11 +193,7 @@ public:
    {
       if (mAVStream == nullptr)
          return {};
-      
-#if LIBAVFORMAT_VERSION_MAJOR <= 58
-      return mFFmpeg.CreateAVCodecContextWrapper(mAVStream->codec);
-#else
-      // No memory management is involved here!
+
       auto avcodec = mForEncoding ?
                         mFFmpeg.avcodec_find_encoder(mAVStream->codecpar->codec_id) :
                         mFFmpeg.avcodec_find_decoder(mAVStream->codecpar->codec_id);
@@ -225,19 +213,14 @@ public:
          if (ret < 0)
             return {};
       }
-      
+
       return context;
-#endif
    }
 
    int SetParametersFromContext(AVCodecContextWrapper& context) noexcept
    {
-#if LIBAVFORMAT_VERSION_MAJOR <= 58
-      return 0;
-#else
       return mFFmpeg.avcodec_parameters_from_context(
          mAVStream->codecpar, context.GetWrappedValue());
-#endif
    }
 
 private:

@@ -15,20 +15,9 @@ public:
    AVPacketWrapperImpl(const FFmpegFunctions& ffmpeg) noexcept
       : AVPacketWrapper(ffmpeg)
    {
-      if (mFFmpeg.av_packet_alloc != nullptr)
-      {
-         // A library defining one is assumed to define the other
-         // assert(ffmpeg->av_packet_free != nullptr);
-         mAVPacket = mFFmpeg.av_packet_alloc();
-         mUseAVFree = false;
-      }
-      else
-      {
-         mAVPacket =
-            static_cast<AVPacket*>(mFFmpeg.av_malloc(sizeof(AVPacket)));
-         mUseAVFree = true;
-      }
-
+      // A library defining one is assumed to define the other
+      // assert(ffmpeg->av_packet_free != nullptr);
+      mAVPacket = mFFmpeg.av_packet_alloc();
       mFFmpeg.av_init_packet(mAVPacket);
    }
 
@@ -152,13 +141,9 @@ public:
    int64_t GetConvergenceDuration() const noexcept override
    {
       if (mAVPacket != nullptr)
-#if LIBAVFORMAT_VERSION_MAJOR <= 58
-         return mAVPacket->convergence_duration;
-#else
          // From FFmpeg docs: "Same as the duration field, but as int64_t."
          // duration is int64_t now, convergence_duration is removed
          return mAVPacket->duration;
-#endif
 
       return {};
    }

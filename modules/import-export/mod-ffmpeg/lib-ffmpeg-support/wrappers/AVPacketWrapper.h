@@ -64,6 +64,4 @@ public:
 protected:
    const FFmpegFunctions& mFFmpeg;
    AVPacket* mAVPacket { nullptr };
-
-   bool mUseAVFree { true };
 };
