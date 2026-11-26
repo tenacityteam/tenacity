@@ -36,7 +36,10 @@ bool LoadAVUtilFunctions(
    RESOLVE(av_samples_get_buffer_size);
    RESOLVE(av_strerror);
 
+   // Missing in avutil 59 (FFmpeg 7)
    GET_SYMBOL(av_get_default_channel_layout);
+
+   // Introduced in avutil 58 (FFmpeg 6)   
    GET_SYMBOL(av_channel_layout_default);
 
    return GetAVVersion(lib, "avutil_version", functions.AVUtilVersion);
