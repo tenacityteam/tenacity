@@ -14,6 +14,8 @@
 
 #include <cassert>
 
+#include <archive.h>
+#include <archive_entry.h>
 #include <simdjson.h>
 
 #include "exceptions/ArchiveError.h"
@@ -63,42 +65,30 @@ ThemePackage::ThemePackage(ThemePackage&& other)
 
 std::vector<char> ThemePackage::ReadFileFromArchive(const std::string& name)
 {
-    std::vector<char> fileData;
-    zip_file_t* file;
-    zip_stat_t fileInfo;
-    zip_int64_t bytesRead;
-    int error;
+    archive_entry* entry;
 
-    // Get the file's size
-    error = zip_stat(mPackageArchive, name.c_str(), ZIP_STAT_SIZE, &fileInfo);
-    if (error != 0)
+    // First, read the current header and stat it until we find the right entry
+    while (archive_read_next_header(mPackageArchive, &entry) == ARCHIVE_OK)
     {
-        return fileData;
+        std::string entryPath = archive_entry_pathname(entry);
+        if (entryPath == name)
+        {
+            // Get the file's total number of bytes to properly allocate
+            int64_t filesize = archive_entry_size(entry);
+            std::vector<char> data(filesize);
+
+            // Read the file's data
+            la_ssize_t result = archive_read_data(mPackageArchive, data.data(), filesize);
+            if (result < ARCHIVE_WARN)
+            {
+                return {};
+            }
+
+            return data;
+        }
     }
 
-    // Allocate our data buffer to the file's size
-    fileData.resize(fileInfo.size);
-
-    // Open the file
-    file = zip_fopen(mPackageArchive, name.c_str(), 0);
-    if (!file) 
-    {
-        zip_fclose(file);
-        fileData.clear();
-        return fileData;
-    }
-
-    // Read the file
-    bytesRead = zip_fread(file, fileData.data(), fileInfo.size);
-    if (bytesRead != fileInfo.size)
-    {
-        zip_fclose(file);
-        fileData.clear();
-        return fileData;
-    }
-
-    zip_fclose(file);
-    return fileData;
+    return {};
 }
 
 dom::element ThemePackage::GetParsedJsonData(const std::string& jsonFile)
@@ -115,30 +105,33 @@ dom::element ThemePackage::GetParsedJsonData(const std::string& jsonFile)
 
 void ThemePackage::OpenPackage(const std::string& path)
 {
-    // Read the archive
-    int error = 0;
-    mPackageArchive = zip_open(path.c_str(), ZIP_RDONLY, &error);
+    // First, setup the archive object
+    mPackageArchive = archive_read_new();
     if (!mPackageArchive)
     {
-        switch (error)
-        {
-            case ZIP_ER_INCONS:
-            case ZIP_ER_READ:
-            case ZIP_ER_SEEK:
-                // TODO: better error handling
-                throw ArchiveError(ArchiveError::Type::OperationalError);
-                break;
-            case ZIP_ER_NOZIP:
-            case ZIP_ER_INVAL:
-                throw ArchiveError(ArchiveError::Type::Invalid);
-                break;
-            case ZIP_ER_MEMORY:
-                throw std::bad_alloc();
-                break;
-        }
+        throw ArchiveError(ArchiveError::Type::OperationalError);
     }
 
-    try
+    // Only support .tar.gz files
+    archive_read_support_format_tar(mPackageArchive);
+    archive_read_support_filter_gzip(mPackageArchive);
+
+    // Open the archive
+    //
+    // Note: the block size (4 KiB) was chosen arbitrarily. This may be
+    // ignored, and that's fine.
+    int error = archive_read_open_filename(mPackageArchive, path.c_str(), 4096);
+    if (error != ARCHIVE_OK)
+    {
+        throw ArchiveError(ArchiveError::Type::OperationalError);
+    }
+
+    // TODO: Move all this to ThemePackage::LoadPackage()
+    //
+    // We can't parse any files here because libarchive does not support
+    // randomly accessing file entries in archives. We'll move all this code
+    // later.
+    /*try
     {
         // Read info.json from the archive all into memory.
         dom::element info = GetParsedJsonData("info.json");
@@ -223,14 +216,15 @@ void ThemePackage::OpenPackage(const std::string& path)
         {
             throw ArchiveError(ArchiveError::Type::Invalid);
         }
-    }
+    }*/
 }
 
 void ThemePackage::ClosePackage()
 {
     if (mPackageArchive)
     {
-        zip_close(mPackageArchive);
+        archive_read_close(mPackageArchive);
+        archive_read_free(mPackageArchive);
     }
 
     mPackageArchive = nullptr;

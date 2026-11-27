@@ -32,7 +32,7 @@ set( SOURCES
 
 set( LIBRARIES
    lib-files-interface
-   libzip::zip
+   LibArchive::LibArchive
    simdjson
    wxWidgets::wxWidgets
  )

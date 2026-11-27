@@ -17,8 +17,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include <archive.h>
 #include <simdjson.h>
-#include <zip.h>
 
 #include "Theme.h"
 #include "Types.h"
@@ -49,7 +49,7 @@ using namespace simdjson;
 class THEME_API ThemePackage final
 {
     private:
-        zip_t* mPackageArchive;
+        archive* mPackageArchive;
 
         /// The JSON parser. We use simdjson's DOM API due to issues with the
         /// on-demand API (we get incorrect type errors for some reason). 
