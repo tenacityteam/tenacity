@@ -40,9 +40,8 @@ should be enough similarities between applications.
 
 ## 2.1 Package Format
 
-All valid theme packages MUST be valid ZIP archives in their most basic form.
-Applications MAY support ZIP extensions as necessary but MUST be able to open
-any valid ZIP archive without extensions.
+All valid theme packages MUST be valid POSIX TAR archives compressed in the
+gzip format.
 
 ## 2.2 Layout
 
@@ -55,13 +54,6 @@ Edition. Applications MAY support non-standard features.
 
 All theme resources MUST reside in a folder named `resources/` located at the
 root of the archive. Resource types MAY reside in a subfolder.
-
-## 2.3 Unsupported Archive Features
-
-Some ZIP features might be inappropriate for applications, including
-encryption. These features SHOULD NOT be present in theme packages and
-applications MAY leave these features unsupported. All other ZIP features
-MUST be supported by applications.
 
 # 3. Theme Resources
 
@@ -184,17 +176,7 @@ The `minAppVersion` MUST NOT be specified in subthemes. For consistency, all
 subthemes MUST share the same `minAppVersion`, and thus it MUST be specified in
 the base theme.
 
-## 5.4 Theme Resource Loading Order
-
-When loading a subtheme, applications MUST load base theme resources first
-before the subtheme's resources. Loading of base theme resources and subtheme
-resources follows the same order as single-theme packages as described in
-Section 6.
-
-If a subtheme specifies a theme resource twice, applications MUST used the last
-resource specified by the subtheme.
-
-## 5.5 Error Handling
+## 5.4 Error Handling
 
 If any error occurs in a subtheme or a subtheme is invalid, applications MUST
 stop loading the current subtheme but MUST continue loading other subthemes.
@@ -202,26 +184,20 @@ stop loading the current subtheme but MUST continue loading other subthemes.
 If any error occurs in a base theme, applications MUST stop loading the entire
 theme package and raise an error.
 
-# 6. Resource Loading Order for Pre-Defined Resource Types
+# 6. Miscellaneous Clarifications
 
-If an application uses any of the pre-defined resource types (see Section 3.2),
-Applications MUST load color resources before image resources. For all other
-resource types, applications MAY load those resources in any way they want.
-
-# 7. Miscellaneous Clarifications
-
-## 7.1 Paths
+## 6.1 Paths
 
 All paths MUST be relative to the root of the archive. Path MUST only use a
 forward slash ('/') as the path separator.
 
-## 7.2 Valid Resource Names
+## 6.2 Valid Resource Names
 
 Valid resource names MAY contains alphanumerical characters, dashes ('-'), and
 underscores ('_'). Resource names MUST NOT contain quotes, or forward slashes
 ('/').
 
-## 7.3 Valid JSON Fields
+## 6.3 Valid JSON Fields
 
 A field is considered valid if during parsing it matches its described type and
 other requirements as found in this specification. For exapmle, `subthemes` is
@@ -229,7 +205,7 @@ considered valid if it contains at least 1 string during parsing. If
 `subthemes` is a different type, or it does not contain at least 1 string, it
 is considered invalid.
 
-## 7.4 Anything Not Specified by This Specification
+## 6.4 Anything Not Specified by This Specification
 
 This specification intentionally leaves some aspects of theme packages
 undefined. Anything not defined in this specification is left up to
