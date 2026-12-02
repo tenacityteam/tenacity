@@ -126,12 +126,7 @@ void ThemePackage::OpenPackage(const std::string& path)
         throw ArchiveError(ArchiveError::Type::OperationalError);
     }
 
-    // TODO: Move all this to ThemePackage::LoadPackage()
-    //
-    // We can't parse any files here because libarchive does not support
-    // randomly accessing file entries in archives. We'll move all this code
-    // later.
-    /*try
+    try
     {
         // Read info.json from the archive all into memory.
         dom::element info = GetParsedJsonData("info.json");
@@ -182,41 +177,6 @@ void ThemePackage::OpenPackage(const std::string& path)
         ClosePackage();
         throw ArchiveError(ArchiveError::Type::Invalid);
     }
-
-    // Finally, preload all color values.
-    //
-    // This is more oriented towards multi-theme packages, in which this can
-    // help us load themes faster, but it will certainly benefit single-theme
-    // packages as well.
-    try
-    {
-        dom::object colors = GetParsedJsonData("colors.json");
-        if (mRecognizedColors.size() > 0)
-        {
-            for (const auto& recognizedColor : mRecognizedColors)
-            {
-                mColors[recognizedColor] = colors[recognizedColor];
-            }
-        } else
-        {
-            for (const auto& color : colors)
-            {
-                mColors[color.key] = color.value;
-            }
-        }
-    } catch (const simdjson_error&)
-    {
-        ClosePackage();
-        throw ArchiveError(ArchiveError::Type::Invalid);
-    } catch (const ArchiveError& err)
-    {
-        // If we reach here, it means colors.json wasn't found. This is only an
-        // issue if the package is a single-theme package
-        if (!mIsMultiThemePackage)
-        {
-            throw ArchiveError(ArchiveError::Type::Invalid);
-        }
-    }*/
 }
 
 void ThemePackage::ClosePackage()
