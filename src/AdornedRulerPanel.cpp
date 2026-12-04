@@ -55,7 +55,6 @@
 #include "widgets/AudacityMessageBox.h"
 #include "widgets/Grabber.h"
 
-#include <wx/dcbuffer.h>
 #include <wx/dcclient.h>
 #include <wx/menu.h>
 
@@ -1210,7 +1209,7 @@ void AdornedRulerPanel::OnPaint(wxPaintEvent & WXUNUSED(evt))
    mDirtySelectedRegion = (mLastDrawnSelectedRegion != viewInfo.selectedRegion);
    mLastDrawnSelectedRegion = viewInfo.selectedRegion;
 
-   wxAutoBufferedPaintDC dc(this);
+   wxPaintDC dc(this);
 
    auto &backDC = GetBackingDCForRepaint();
 
