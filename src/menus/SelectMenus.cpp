@@ -274,8 +274,8 @@ void MoveWhenAudioInactive
       viewInfo.selectedRegion.collapseToT0();
 
       // Move the visual cursor, avoiding an unnecessary complete redraw
-      trackPanel.Refresh();
-      ruler.Refresh();
+      trackPanel.DrawOverlays(false);
+      ruler.DrawOverlays(false);
    }
    else
    {

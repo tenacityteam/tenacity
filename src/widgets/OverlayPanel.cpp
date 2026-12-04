@@ -43,7 +43,7 @@ void OverlayPanel::ClearOverlays()
    mOverlays.clear();
 }
 
-void OverlayPanel::DrawOverlays(bool repaint_all, wxPaintDC& dc)
+void OverlayPanel::DrawOverlays(bool repaint_all, wxDC *pDC)
 {
    if ( !IsShownOnScreen() )
       return;
@@ -101,6 +101,9 @@ void OverlayPanel::DrawOverlays(bool repaint_all, wxPaintDC& dc)
          }
       } while (!done);
    }
+
+   std::optional<wxClientDC> myDC;
+   auto &dc = pDC ? *pDC : (myDC.emplace(this), *myDC);
 
    // Erase
    auto it2 = pairs.begin();

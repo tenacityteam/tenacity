@@ -306,7 +306,7 @@ void OnCut(const CommandContext &context)
 
    // Bug 1663
    //mRuler->ClearPlayRegion();
-   ruler.Refresh();
+   ruler.DrawOverlays( true );
 }
 
 void OnDelete(const CommandContext &context)

@@ -1232,7 +1232,7 @@ void AdornedRulerPanel::OnPaint(wxPaintEvent & WXUNUSED(evt))
    // maybe outside of the damaged area
    // As with TrackPanel, do not make a NEW wxClientDC or else Mac flashes badly!
    dc.DestroyClippingRegion();
-   DrawOverlays(true, dc);
+   DrawOverlays(true, &dc);
 }
 
 void AdornedRulerPanel::OnSize(wxSizeEvent &evt)
@@ -1773,8 +1773,8 @@ void AdornedRulerPanel::DrawBothOverlays()
       wxASSERT( false );
    }
    else
-      pCellularPanel->Refresh();
-   Refresh();
+      pCellularPanel->DrawOverlays( false );
+   DrawOverlays( false );
 }
 
 void AdornedRulerPanel::UpdateButtonStates()

@@ -427,8 +427,8 @@ void TrackPanel::OnTimer(wxTimerEvent& )
       p->ProcessEvent(e);
    }
 
-   Refresh();
-   mRuler->Refresh();
+   DrawOverlays(false);
+   mRuler->DrawOverlays(false);
 
    if(IsAudioActive() && gAudioIO->GetNumCaptureChannels()) {
 
@@ -506,7 +506,7 @@ void TrackPanel::OnPaint(wxPaintEvent & /* event */)
       // (Used to make a NEW, separate wxClientDC, but that risks flashing
       // problems on Mac.)
       dc.DestroyClippingRegion();
-      DrawOverlays(true, dc);
+      DrawOverlays(true, &dc);
    }
 
 #if DEBUG_DRAW_TIMING
@@ -564,8 +564,8 @@ void TrackPanel::ProcessUIHandleResult
       panel->UpdateVRuler(pClickedTrack);
 
    if (refreshResult & RefreshCode::DrawOverlays) {
-      panel->Refresh();
-      mRuler->Refresh();
+      panel->DrawOverlays(false);
+      mRuler->DrawOverlays(false);
    }
 
    // Refresh all if told to do so, or if told to refresh a track that
@@ -779,6 +779,7 @@ void TrackPanel::RefreshTrack(Track *trk, bool refreshbacking)
 
    Refresh( false, &rect );
 }
+
 
 /// This method overrides Refresh() of wxWindow so that the
 /// boolean play indicator can be set to false, so that an old play indicator that is
