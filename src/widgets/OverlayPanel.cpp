@@ -13,6 +13,7 @@
 #include <algorithm>
 #include <optional>
 #include <wx/dcclient.h>
+#include <wx/overlay.h>
 
 // Tenacity libraries
 #include <lib-utility/MemoryX.h>
@@ -102,25 +103,19 @@ void OverlayPanel::DrawOverlays(bool repaint_all, wxDC *pDC)
       } while (!done);
    }
 
-   std::optional<wxClientDC> myDC;
-   auto &dc = pDC ? *pDC : (myDC.emplace(this), *myDC);
-
-   // Erase
-   auto it2 = pairs.begin();
-   for (auto pOverlay : mOverlays) {
-      if (repaint_all || it2->second)
-         pOverlay.lock()->Erase(dc, GetBackingDC());
-      ++it2;
-   }
+   wxClientDC dc(this);
 
    // Draw
-   it2 = pairs.begin();
+   auto it2 = pairs.begin();
    for (auto pOverlay : mOverlays) {
       if (repaint_all || it2->second) {
+         auto overlay = pOverlay.lock();
+
          // Guarantee a clean state of the dc each pass:
          ADCChanger changer{ &dc };
+         wxDCOverlay dcConnector(*overlay, &dc);
 
-         pOverlay.lock()->Draw(*this, dc);
+         overlay->Draw(*this, dc);
       }
       ++it2;
    }

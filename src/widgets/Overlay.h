@@ -13,6 +13,8 @@
 
 #include <utility>
 
+#include <wx/overlay.h>
+
 class OverlayPanel;
 class wxDC;
 class wxRect;
@@ -90,7 +92,7 @@ AdornedRulerPanel.
 
 */
 
-class TENACITY_DLL_API Overlay
+class TENACITY_DLL_API Overlay : public wxOverlay
 {
 public:
    Overlay() = default;
@@ -109,9 +111,6 @@ public:
    // First member of pair is the rectangle that would be erased
    // Second member of pair indicates whether the overlay is out of date
    virtual std::pair<wxRect, bool> DoGetRectangle(wxSize size) = 0;
-
-   // Default implementation blits from backing store over GetRectangle().first
-   virtual void Erase(wxDC &dc, wxDC &src);
 
    // Draw; dc.GetSize() tells you the total dimensions, and the panel is supplied
    // as context

@@ -25,14 +25,3 @@ std::pair<wxRect, bool> Overlay::GetRectangle(wxSize size)
 #endif
    return result;
 }
-
-void Overlay::Erase(wxDC &dc, wxDC &src)
-{
-   wxRect rect(dc.GetSize());
-   rect.Intersect(src.GetSize());
-   auto smallRect(GetRectangle(src.GetSize()).first);
-   rect.Intersect(smallRect);
-   if (!rect.IsEmpty())
-      dc.Blit(rect.x, rect.y, rect.width, rect.height,
-              &src, rect.x, rect.y);
-}
