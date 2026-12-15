@@ -20,6 +20,7 @@
 #include "widgets/ASlider.h" // to inherit
 #include "commands/CommandManagerWindowClasses.h"
 
+#include "AudioSegmentSampleView.h"
 #include "Observer.h"
 #include "Prefs.h"
 
@@ -30,7 +31,6 @@ class wxMemoryDC;
 class AButton;
 struct AudioIOEvent;
 struct TrackListEvent;
-class AudioSegmentSampleView;
 
 using ChannelGroupSampleView = std::vector<std::vector<AudioSegmentSampleView>>;
 

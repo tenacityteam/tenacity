@@ -25,9 +25,6 @@ struct TrackPanelDrawingContext {
    wxMouseState lastState;
 
    void *pUserData;
-
-   // This redundancy fixes an MSVC compiler warning:
-   TrackPanelDrawingContext() = delete;
 };
 
 #endif

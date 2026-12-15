@@ -1042,12 +1042,12 @@ void ProjectAudioManager::OnPause()
 
 void ProjectAudioManager::TogglePaused()
 {
-   mPaused.fetch_xor(1, std::memory_order::memory_order_relaxed);
+   mPaused.fetch_xor(1, std::memory_order::relaxed);
 }
 
 void ProjectAudioManager::SetPausedOff()
 {
-   mPaused.store(0, std::memory_order::memory_order_relaxed);
+   mPaused.store(0, std::memory_order::relaxed);
 }
 
 bool ProjectAudioManager::Paused() const

@@ -617,7 +617,7 @@ class StickySetting final
       {
          if(mCapturedValue.has_value())
          {
-            auto Do = finally([=]{ mCapturedValue = std::nullopt; });
+            auto Do = finally([=, this]{ mCapturedValue = std::nullopt; });
             mSetting.Write(*mCapturedValue);
          }
       }

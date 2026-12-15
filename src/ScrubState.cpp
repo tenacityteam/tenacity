@@ -278,8 +278,6 @@ private:
    Data mData;
    double mRate{};
    struct Message {
-      Message() = default;
-      Message(const Message&) = default;
       double end;
       ScrubbingOptions options;
    };
