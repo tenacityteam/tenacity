@@ -4,11 +4,14 @@
 
 ### General Requirements
 
-Tenacity requires that you use CMake 3.25 or later for building. Additionally,
-you need to have a compiler that supports C++17, but we strongly recommend
-using a compiler that supports newer standards than C++17. For example,
-Tenacity requires at least GCC 6 to build, but we strongly recommend using a
-modern version of GCC instead of GCC 6.
+Tenacity requires that you use CMake 3.25 or later for building. You also need
+a compiler that supports C++20 at minimum, but we strongly recommend using a
+compiler that supports newer standards. As of right now, the following
+compilers are supported:
+
+* GCC 9 or later
+* Clang 10 or later
+* MSVC 14.29 or later
 
 Generally, on Windows and macOS, dependencies shouldn't be an issue as you can
 always install the latest ones manually. On other systems, including Linux,
@@ -138,10 +141,10 @@ Install
 with the **Desktop development with C++** installation option. **Be sure to
 check the C++ MFC options to ensure the build succeeds too**.
 
-**Note**: Tenacity requires at least Visual Studio 2017 or later. We actively
-test against the latest version of Visual Studio, so we may not catch bugs
-affecting older versions of Visual Studio, but please report them as we will
-still fix them.
+**Note**: Tenacity requires at least Visual Studio 2019 (the latest version) or
+later. We only test against the latest version of Visual Studio, so we may not
+catch bugs affecting older versions of Visual Studio, but please report them as
+we will still fix them.
 
 You also need the following additional dependencies as well:
 
