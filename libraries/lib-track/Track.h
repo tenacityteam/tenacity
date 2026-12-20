@@ -696,8 +696,8 @@ template <
    {
       const auto &pred1 = this->first.GetPredicate();
       using Function = typename TrackIter<TrackType>::FunctionType;
-      const auto &newPred = pred1
-         ? Function{ [=] (auto track) {
+      auto newPred = pred1
+         ? Function{ [pred1, pred2] (auto&& track) {
             return pred1(track) && pred2(track);
          } }
          : Function{ pred2 };
@@ -720,7 +720,9 @@ template <
    template< typename Predicate2 >
       TrackIterRange operator - ( const Predicate2 &pred2 ) const
    {
-      auto neg = [=] (auto track) { return !pred2( track ); };
+      auto neg = [pred2] (auto&& track) {
+         return !pred2(std::forward<decltype(track)>(track));
+      };
       return this->operator + ( neg );
    }
 
@@ -729,7 +731,7 @@ template <
    template< typename R, typename C >
       TrackIterRange operator - ( R ( C ::* pmf ) () const ) const
    {
-      return this->operator + ( std::not_fn( std::mem_fn( pmf ) ) );
+      return this->operator + (std::not_fn(pmf));
    }
 
    template< typename TrackType2 >

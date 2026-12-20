@@ -28,13 +28,6 @@ set( LIBRARIES
    lib-basic-ui-interface
 )
 
-if( APPLE AND MIN_MACOS_VERSION VERSION_LESS "10.12")
-   set( DEFINITIONS
-      PUBLIC
-         -DUNCAUGHT_EXCEPTIONS_UNAVAILABLE
-   )
-endif()
-
 tenacity_library( lib-exceptions "${SOURCES}" "${LIBRARIES}"
    "${DEFINITIONS}" ""
 )
