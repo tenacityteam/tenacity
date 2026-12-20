@@ -99,8 +99,8 @@ endif()
 
 # If building with GNU compiler, then must be 6 or later.
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND
-    CMAKE_CXX_COMPILER_VERSION VERSION_LESS "6")
-    message(FATAL_ERROR "Tenacity requires at least GCC 6")
+    CMAKE_CXX_COMPILER_VERSION VERSION_LESS "9")
+    message(FATAL_ERROR "Tenacity requires at least GCC 9")
 endif ()
 
 if( EXISTS "${CMAKE_SOURCE_DIR}/cmake-modules/tenacity/Variables.cmake" )
