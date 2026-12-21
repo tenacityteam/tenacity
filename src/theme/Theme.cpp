@@ -40,6 +40,7 @@
 
 #include <map>
 
+#include <wx/app.h>
 #include <wx/wxprec.h>
 #include <wx/dcclient.h>
 #include <wx/image.h>
