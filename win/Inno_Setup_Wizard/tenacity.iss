@@ -1,5 +1,5 @@
 ﻿;   Tenacity: A Digital Audio Editor
-;   Tenacity(R) is copyright (c) 1999-2026 Tenacity Team.
+;   Tenacity(R) is copyright (c) 1999-2027 Tenacity Team.
 ;   License: GPL v2.  See License.txt.
 ;
 ;   tenacity.iss
